@@ -14,6 +14,12 @@ machines. They are shared as-is in case they're useful to others.
   Docker if needed, replaces the stock `guacadmin` password before the web app
   is ever reachable, and writes the credentials and a log next to the script.
   Safe to re-run.
+- `debian/fix-docker-boot-dns.sh` — fixes Docker containers that come up after
+  a reboot with no outside DNS, because Docker started them before the DHCP
+  lease wrote a nameserver into `/etc/resolv.conf`. Audits by default; with
+  `--apply` it switches the primary interface from `allow-hotplug` to `auto`
+  and makes `docker.service` wait for a nameserver. Backs up every file it
+  changes and writes a `revert.sh`.
 
 ## No warranty
 
