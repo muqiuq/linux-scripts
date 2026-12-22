@@ -20,6 +20,16 @@ machines. They are shared as-is in case they're useful to others.
   `--apply` it switches the primary interface from `allow-hotplug` to `auto`
   and makes `docker.service` wait for a nameserver. Backs up every file it
   changes and writes a `revert.sh`.
+- `debian/upgrade-debian-11-to-12.sh` — upgrades Debian 11 (bullseye) to
+  Debian 12 (bookworm) following chapter 4 of the Debian 12 release notes.
+  Audits by default; with `--apply` it runs inside tmux, records the session,
+  backs up `/etc` and the package state, switches the APT sources, downloads
+  everything first, then does the minimal and the full upgrade. Re-run it after
+  a failure and it continues where it stopped.
+- `tools/upload-and-login.sh` — runs on your workstation: copies a script to a
+  host over SSH and opens a shell there so you can run it by hand
+  (`./tools/upload-and-login.sh root@hostname debian/fix-docker-boot-dns.sh`).
+  Uses one SSH connection, so a password is asked for only once.
 
 ## No warranty
 
